@@ -109,8 +109,11 @@ export function PhoneAuthModal() {
 
         {step === 'phone' && (
           <form onSubmit={handlePhoneSubmit}>
-            <h2>Verify your mobile number</h2>
-            <p>We&rsquo;ll text a one-time code to confirm it&rsquo;s you before your trip is booked.</p>
+            <span className="modal-mark" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2" /><path d="M11 18.5h2" /></svg>
+            </span>
+            <h2>Login with mobile number</h2>
+            <p>We&rsquo;ll text a one-time code to confirm it&rsquo;s you.</p>
             <div className="field">
               <label htmlFor="auth-phone">Mobile number</label>
               <div className="phone-field">
@@ -172,7 +175,7 @@ export function PhoneAuthModal() {
         {step === 'profile' && (
           <form onSubmit={handleProfileSubmit}>
             <h2>Just your name</h2>
-            <p>One last step before your trip is booked.</p>
+            <p>One last step to finish your account.</p>
             <div className="field" style={{ marginBottom: 12 }}>
               <label htmlFor="auth-name">Full name</label>
               <input id="auth-name" type="text" autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" />

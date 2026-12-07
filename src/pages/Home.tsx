@@ -39,6 +39,8 @@ export function HomePage() {
 
   const navigate = useNavigate();
   const [draft, setDraft] = useState<BookingDraft>(() => readDraft());
+  // Round trip: a stop box is open and still empty.
+  const [addingStop, setAddingStop] = useState(false);
   // The booking page sends the rider back here when the cabs could not be searched.
   const location = useLocation();
   const [error, setError] = useState(() => (location.state as { error?: string } | null)?.error ?? '');
@@ -77,8 +79,8 @@ export function HomePage() {
             <TripTypeTabs compact value={draft.tripType} onChange={(t) => update({ tripType: t })} />
             <form onSubmit={(e) => { e.preventDefault(); handleSearch(); }}>
               <div style={{ display: 'grid', gap: 14 }}>
-                <TripFields idPrefix="home" draft={draft} onChange={update} />
-                <TripExtras idPrefix="home" draft={draft} onChange={update} />
+                <TripFields idPrefix="home" draft={draft} onChange={update} addingStop={addingStop} onAddingStop={setAddingStop} />
+                <TripExtras idPrefix="home" draft={draft} onChange={update} addingStop={addingStop} onAddingStop={setAddingStop} />
               </div>
               {error ? <p className="field__error">{error}</p> : null}
               <button type="submit" className="btn btn--primary btn--lg find-cab">

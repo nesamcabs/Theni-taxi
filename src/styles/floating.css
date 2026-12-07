@@ -186,34 +186,55 @@
 }
 .modal-card {
   width: 100%;
-  max-width: 400px;
+  max-width: 380px;
   background: var(--surface);
-  border-radius: var(--r-xl);
-  padding: var(--s-6);
+  border-radius: var(--r-md);
+  padding: var(--s-6) var(--s-5) var(--s-5);
+  text-align: center;
   box-shadow: var(--shadow-4);
   position: relative;
 }
 .modal-close {
   position: absolute;
-  top: var(--s-3);
-  right: var(--s-3);
-  width: 34px;
-  height: 34px;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  border: 1px solid var(--line);
-  background: var(--surface);
+  border: 0;
+  color: var(--muted);
+  background: transparent;
   display: grid;
   place-items: center;
   cursor: pointer;
 }
+.modal-close:hover {
+  background: var(--sunken);
+}
+.modal-mark {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  color: var(--brand);
+}
 .modal-card h2 {
-  font-size: var(--fs-xl);
+  font-size: var(--fs-lg);
   margin-bottom: 6px;
 }
 .modal-card p {
   color: var(--muted);
   font-size: var(--fs-sm);
-  margin-bottom: var(--s-5);
+  margin-bottom: var(--s-4);
+}
+.modal-card .field {
+  text-align: left;
+}
+.modal-card .field label {
+  font-size: var(--fs-xs);
 }
 .otp-boxes {
   display: flex;
@@ -265,6 +286,10 @@
 .phone-field {
   display: flex;
   gap: 8px;
+}
+.phone-field input {
+  flex: 1;
+  min-width: 0;
 }
 .phone-field__prefix {
   display: inline-flex;

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useSeo } from '@/lib/seo';
+import { BackButton } from '@/components/BackButton';
 import { subscribeToBoardingOtp, subscribeToBooking, cancelRide, cancellationQuote } from '@core/services/rideService';
 import { formatDate, formatDistance, formatINR, formatTime, telHref } from '@core/utils/format';
 import type { RidePhase, TripRecord } from '@core/types';
@@ -79,6 +80,7 @@ export function TripStatusPage() {
   return (
     <div className="wrap status-page">
       <div className="status-card">
+        <BackButton />
         <div className="status-phase">
           <span>{phase.title}</span>
         </div>

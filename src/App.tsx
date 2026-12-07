@@ -7,6 +7,8 @@ import { HomePage } from '@/pages/Home';
 import { BookPage } from '@/pages/Book';
 import { BookingConfirmationPage } from '@/pages/BookingConfirmation';
 import { TripStatusPage } from '@/pages/TripStatus';
+import { MyBookingsPage } from '@/pages/MyBookings';
+import { ProfilePage } from '@/pages/Profile';
 import { LocalTaxiPage } from '@/pages/LocalTaxi';
 import { OutstationTaxiPage } from '@/pages/OutstationTaxi';
 import { AirportTaxiPage } from '@/pages/AirportTaxi';
@@ -29,6 +31,8 @@ export default function App() {
             <Route path="/book" element={<BookPage />} />
             <Route path="/book/confirmation/:id" element={<BookingConfirmationPage />} />
             <Route path="/trip/:id" element={<TripStatusPage />} />
+            <Route path="/my-bookings" element={<MyBookingsPage />} />
+            <Route path="/profile" element={<ProfilePage />} />
             <Route path="/local-taxi" element={<LocalTaxiPage />} />
             <Route path="/outstation-taxi" element={<OutstationTaxiPage />} />
             <Route path="/airport-taxi" element={<AirportTaxiPage />} />

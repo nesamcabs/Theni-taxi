@@ -20,6 +20,7 @@ import './styles/home.css';
 import './styles/book.css';
 import './styles/rideform.css';
 import './styles/floating.css';
+import './styles/account.css';
 import '@/shared/components/cabParts.css';
 import '@/shared/components/additionalCharges.css';
 

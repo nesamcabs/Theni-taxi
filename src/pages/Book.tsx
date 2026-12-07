@@ -53,6 +53,7 @@ export function BookPage() {
       tripType: draft.tripType,
       scheduledAt: pickupTime.toISOString(),
       tripEndAt: draft.tripType === 'Round Trip' && draft.tripEndAt ? new Date(draft.tripEndAt).toISOString() : undefined,
+      stops: draft.tripType === 'Round Trip' && draft.stops.length ? draft.stops : undefined,
       rentalHours: draft.tripType === 'Local Rental' ? draft.rentalHours : undefined,
       // NESAM's fares: whatever the office sets for NESAM is what Theni Taxi charges.
       brand: 'nesam',
@@ -123,6 +124,7 @@ export function BookPage() {
         notes: finalNotes,
         scheduledAt: pickupTime,
         tripEndAt: draft.tripType === 'Round Trip' && draft.tripEndAt ? new Date(draft.tripEndAt) : undefined,
+        stops: draft.tripType === 'Round Trip' ? draft.stops : [],
         termsAccepted: true,
         rentalHours: draft.tripType === 'Local Rental' ? draft.rentalHours : undefined,
         source: 'nesam',
