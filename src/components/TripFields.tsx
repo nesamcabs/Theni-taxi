@@ -1,7 +1,8 @@
 import { useEffect, type MouseEvent } from 'react';
 import { LocationField } from '@/components/LocationField';
 import type { GeoPlace } from '@core/types';
-import { defaultScheduledAt, MAX_STOPS, MAX_TRIP_DAYS, roundTripEnd, type BookingDraft } from '@/lib/bookingDraft';
+import { defaultScheduledAt, MAX_TRIP_DAYS, roundTripEnd, type BookingDraft } from '@/lib/bookingDraft';
+import { stopLimit, useStopRules } from '@/lib/stopLimits';
 
 /** Rental hours offered, 1 to 10, on a strip that slides sideways. Tapping the chosen one again returns to the shortest available. */
 const RENTAL_HOURS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
@@ -19,7 +20,11 @@ function openPicker(e: MouseEvent<HTMLInputElement>) {
 
 /** Pickup, drop, date and time, laid out as on People Taxi. Used by the home card and the booking page. */
 export function TripFields({ idPrefix, draft, onChange, addingStop = false, onAddingStop }: { idPrefix: string; draft: BookingDraft; onChange: (patch: Partial<BookingDraft>) => void; /** A stop box is open and empty until a place is picked (kept by the page, shared by both parts of the form). */ addingStop?: boolean; onAddingStop?: (open: boolean) => void }) {
-  const showStops = draft.tripType === 'Round Trip';
+  // The office sets how many stops a day for One Way and Round Trip; a longer Round Trip gets that many for each day.
+  const stopRules = useStopRules();
+  const takesStops = draft.tripType === 'Round Trip' || draft.tripType === 'One Way';
+  const maxStops = draft.tripType === 'Round Trip' ? stopLimit(stopRules.roundTrip, draft.tripDays) : draft.tripType === 'One Way' ? stopLimit(stopRules.oneWay) : 0;
+  const showStops = takesStops && (maxStops > 0 || draft.stops.length > 0);
   const swap = (
     <button type="button" className={showStops ? 'ride-swap ride-swap--inline' : 'ride-swap'} aria-label="Swap pickup and drop" onClick={() => onChange({ pickup: draft.drop, drop: draft.pickup, stops: [...draft.stops].reverse() })}>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -47,7 +52,7 @@ export function TripFields({ idPrefix, draft, onChange, addingStop = false, onAd
         ) : null}
         {showStops ? (
           <div className="ride-tools">
-            {draft.stops.length < MAX_STOPS && !addingStop ? (
+            {draft.stops.length < maxStops && !addingStop ? (
               <button type="button" className="ride-add-stop" onClick={() => onAddingStop?.(true)}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
                 Add stop

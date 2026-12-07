@@ -11,7 +11,7 @@ export interface BookingDraft {
   tripDays: number;
   rentalHours: number | null;
   flight: string;
-  /** Round trip: places to visit on the way, in order (up to MAX_STOPS). */
+  /** One Way and Round Trip: places to visit on the way, in order (up to MAX_STOPS). */
   stops: GeoPlace[];
 }
 
@@ -51,7 +51,7 @@ export function tripProblem(draft: BookingDraft): string {
   const problem = scheduleProblem(pickupTime);
   if (problem) return problem;
   if (draft.tripType === 'Round Trip' && (!draft.tripEndAt || new Date(draft.tripEndAt) <= pickupTime)) return 'Choose how many days your round trip lasts.';
-  if (draft.tripType === 'Round Trip') {
+  if (draft.tripType === 'Round Trip' || (draft.tripType === 'One Way' && draft.stops.length)) {
     const points = [draft.pickup, ...draft.stops, draft.drop];
     if (points.some((p, i) => i > 0 && p.id === points[i - 1]!.id && p.lat === points[i - 1]!.lat)) return 'Two places next to each other on the trip can’t be the same.';
   }
