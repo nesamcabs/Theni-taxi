@@ -53,7 +53,7 @@ export function ContactPage() {
               </span>
               <div>
                 <h4>Head office</h4>
-                <p>Theni, Tamil Nadu 625531, India</p>
+                <p>77/B, Goundar Street, Koduvilarpatti, Theni, Tamil Nadu 625534, India</p>
               </div>
             </div>
           </div>

@@ -6,7 +6,7 @@ import { SITE } from '@/seo/site';
 export function AboutPage() {
   useSeo({
     title: 'About Theni Taxi',
-    description: 'Theni Taxi is a local taxi service by NESAM Tours and Travels, serving Theni district with local rides, outstation cabs and airport transfers since day one.',
+    description: 'Theni Taxi is a local taxi service by Nesam Tours & Travels, serving Theni district with local rides, outstation cabs and airport transfers since day one.',
     canonical: '/about',
     breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }],
   });

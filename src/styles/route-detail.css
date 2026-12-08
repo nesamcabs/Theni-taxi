@@ -1,0 +1,59 @@
+/* District route page (/theni-to/chennai): plain ruled rows, centred. */
+.rd-narrow { max-width: 760px; }
+.rd-center { text-align: center; }
+.rd-center p { margin-top: 10px; }
+
+.rd-fares {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+.rd-fares li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.rd-fares li:last-child { border-bottom: 0; }
+.rd-fares small { display: block; color: var(--muted); font-size: var(--fs-2xs); }
+.rd-price { text-align: right; white-space: nowrap; }
+.rd-price s { display: block; color: var(--faint); font-size: var(--fs-2xs); }
+.rd-price strong { color: var(--brand-ink); font-size: 1.15rem; }
+
+.rd-extras { margin-top: 24px; }
+.rd-extras h3 { text-align: center; margin-bottom: 8px; }
+.rd-extras dl { margin: 0; }
+.rd-extras dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-sm);
+}
+.rd-extras dt { font-weight: 600; }
+.rd-extras dd { margin: 0; text-align: right; color: var(--muted); }
+
+.rd-via {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 0;
+  padding: 0;
+  margin: 0 0 28px;
+  font-weight: 600;
+}
+.rd-via li:not(:last-child)::after { content: '→'; margin: 0 10px; color: var(--brand); }
+
+.rd-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: center; }
+.rd-cols ul { list-style: none; padding: 0; margin: 8px 0 0; }
+.rd-cols li { padding: 6px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-sm); }
+
+.rd-page .sec-head { display: block; text-align: center; }
+.rd-extras dt { white-space: nowrap; }

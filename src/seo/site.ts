@@ -4,7 +4,7 @@
 export const SITE = {
   name: 'Theni Taxi',
   url: 'https://www.thenitaxi.in',
-  legalName: 'NESAM Tours and Travels Private Limited',
+  legalName: 'Nesam Tours & Travels Private Limited',
   phone: '+919025099990',
   phoneDisplay: '+91 90250 99990',
   whatsapp: '919025099990',
@@ -13,9 +13,10 @@ export const SITE = {
   /** 1200×630 share card. */
   image: '/og-image.jpg',
   imageAlt: 'Theni Taxi — local & outstation taxi booking in Theni, Tamil Nadu',
+  streetAddress: '77/B, Goundar Street, Koduvilarpatti',
   addressLocality: 'Theni',
   addressRegion: 'Tamil Nadu',
-  postalCode: '625531',
+  postalCode: '625534',
   lat: 10.0104,
   lng: 77.4768,
 } as const;
@@ -124,7 +125,7 @@ export function siteSchema(): object {
         },
         currenciesAccepted: 'INR',
         paymentAccepted: 'Cash, UPI',
-        address: { '@type': 'PostalAddress', addressLocality: SITE.addressLocality, addressRegion: SITE.addressRegion, postalCode: SITE.postalCode, addressCountry: 'IN' },
+        address: { '@type': 'PostalAddress', streetAddress: SITE.streetAddress, addressLocality: SITE.addressLocality, addressRegion: SITE.addressRegion, postalCode: SITE.postalCode, addressCountry: 'IN' },
         geo: { '@type': 'GeoCoordinates', latitude: SITE.lat, longitude: SITE.lng },
         openingHoursSpecification: {
           '@type': 'OpeningHoursSpecification',

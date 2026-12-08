@@ -18,6 +18,7 @@ import { AboutPage } from '@/pages/About';
 import { ContactPage } from '@/pages/Contact';
 import { FaqPage } from '@/pages/Faq';
 import { RouteLandingPage } from '@/pages/RouteLanding';
+import { TheniChennaiPage } from '@/pages/RouteTheniChennai';
 import { NotFoundPage } from '@/pages/NotFound';
 
 export default function App() {
@@ -41,6 +42,7 @@ export default function App() {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/faq" element={<FaqPage />} />
+            <Route path="/theni-to/chennai" element={<TheniChennaiPage />} />
             <Route path="/theni-to/:slug" element={<RouteLandingPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
