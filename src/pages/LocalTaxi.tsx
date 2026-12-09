@@ -4,6 +4,7 @@ import { LOCAL_SEO } from '@/seo/pages';
 import { faqSchema } from '@/seo/site';
 import { LOCAL_FAQS as FAQS } from '@/seo/faqs';
 import { TOWNS } from '@/data/townsData';
+import { LANDING_PAGES, landingPath } from '@/data/landingData';
 import { ContentHero } from '@/components/ContentHero';
 import { FaqAccordion } from '@/components/FaqAccordion';
 
@@ -68,6 +69,19 @@ export function LocalTaxiPage() {
       </section>
 
       <section className="band">
+        <div className="wrap">
+          <header className="sec-head"><h2>Choose your car, or the occasion</h2></header>
+          <div className="route-grid">
+            {LANDING_PAGES.map((p) => (
+              <Link key={p.slug} to={landingPath(p)} className="route-card">
+                <span>{p.name}<small>{p.ta}</small></span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="band band--surface">
         <div className="wrap">
           <header className="sec-head"><h2>Local taxi FAQs</h2></header>
           <FaqAccordion items={FAQS} />

@@ -20,6 +20,7 @@ import { FaqPage } from '@/pages/Faq';
 import { RouteLandingPage } from '@/pages/RouteLanding';
 import { TheniChennaiPage } from '@/pages/RouteTheniChennai';
 import { TownLandingPage } from '@/pages/TownLanding';
+import { LandingPage } from '@/pages/LandingPage';
 import { NotFoundPage } from '@/pages/NotFound';
 
 export default function App() {
@@ -46,6 +47,8 @@ export default function App() {
             <Route path="/theni-to/chennai" element={<TheniChennaiPage />} />
             <Route path="/theni-to/:slug" element={<RouteLandingPage />} />
             <Route path="/taxi-in/:slug" element={<TownLandingPage />} />
+            <Route path="/car/:slug" element={<LandingPage group="car" />} />
+            <Route path="/taxi-for/:slug" element={<LandingPage group="need" />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </RouteErrorBoundary>

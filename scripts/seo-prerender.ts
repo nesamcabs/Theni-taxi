@@ -8,8 +8,9 @@ import path from 'node:path';
 import type { Plugin } from 'vite';
 import { ROUTES, type RouteCorridor } from '../src/data/routesData';
 import { TOWNS, townFaqs, type Town } from '../src/data/townsData';
+import { LANDING_PAGES, landingByPath, landingPath, type LandingPage } from '../src/data/landingData';
 import { AIRPORT_FAQS, GENERAL_FAQS, LOCAL_FAQS, OUTSTATION_FAQS, TOUR_FAQS, type Faq } from '../src/seo/faqs';
-import { ABOUT_SEO, AIRPORT_SEO, CONTACT_SEO, FAQ_SEO, FARE_SEO, HOME_SEO, LOCAL_SEO, OUTSTATION_SEO, TOUR_SEO, routeSeo, townSeo } from '../src/seo/pages';
+import { ABOUT_SEO, AIRPORT_SEO, CONTACT_SEO, FAQ_SEO, FARE_SEO, HOME_SEO, LOCAL_SEO, OUTSTATION_SEO, TOUR_SEO, landingSeo, routeSeo, townSeo } from '../src/seo/pages';
 import { SERVICE_TOWNS, SITE, absoluteUrl, escapeHtml as e, renderHeadTags, type SeoProps } from '../src/seo/site';
 
 interface Page {
@@ -81,6 +82,17 @@ function townBody(t: Town): string {
   );
 }
 
+function landingBody(p: LandingPage): string {
+  const sections = p.sections.map((x) => '<h2>' + e(x.h) + '</h2>' + x.p.map((t) => '<p>' + e(t) + '</p>').join('')).join('');
+  const trips = list(p.trips.map((x) => link('/theni-to/' + x.route, 'Theni to ' + x.label + ' taxi')));
+  const related = list(p.related.map((r) => landingByPath(r)).filter((x): x is LandingPage => !!x).map((x) => link(landingPath(x), x.name)));
+  return wrap(
+    '<h1>' + e(p.h1) + '</h1><p>' + e(p.intro) + '</p><p>' + e(p.taLine) + '</p>' + sections +
+      '<h2>Good for</h2>' + list(p.points.map(e)) + '<h2>Popular trips from Theni</h2>' + trips +
+      '<h2>FAQs</h2>' + faqHtml(p.faqs) + '<h2>Related</h2>' + related,
+  );
+}
+
 function pages(): Page[] {
   const p = (pagePath: string, seo: SeoProps, body: string, priority = '0.7'): Page => ({ path: pagePath, seo, body, priority });
   return [
@@ -94,6 +106,7 @@ function pages(): Page[] {
     p('/contact', CONTACT_SEO, simple('Contact Theni Taxi', CONTACT_SEO.description ?? ''), '0.6'),
     p('/faq', FAQ_SEO, simple('Frequently Asked Questions', FAQ_SEO.description ?? '', GENERAL_FAQS), '0.6'),
     ...TOWNS.map((t) => p(`/taxi-in/${t.slug}`, townSeo(t), townBody(t), '0.8')),
+    ...LANDING_PAGES.map((x) => p(landingPath(x), landingSeo(x), landingBody(x), '0.8')),
     ...ROUTES.map((r) => p(`/theni-to/${r.slug}`, routeSeo(r), routeBody(r), '0.8')),
   ];
 }

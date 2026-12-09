@@ -6,6 +6,7 @@ import { OUTSTATION_FAQS as FAQS } from '@/seo/faqs';
 import { ContentHero } from '@/components/ContentHero';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { ROUTES } from '@/data/routesData';
+import { LANDING_PAGES, landingPath } from '@/data/landingData';
 
 export function OutstationTaxiPage() {
   useSeo(OUTSTATION_SEO);
@@ -29,6 +30,19 @@ export function OutstationTaxiPage() {
             {ROUTES.map((r) => (
               <Link key={r.slug} to={`/theni-to/${r.slug}`} className="route-card">
                 <span>Theni &rarr; {r.destination}<small>{r.distanceKm} km &middot; from &#8377;{r.sedanFareFrom}</small></span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="band band--surface">
+        <div className="wrap">
+          <header className="sec-head"><h2>Choose your car, or the occasion</h2></header>
+          <div className="route-grid">
+            {LANDING_PAGES.map((p) => (
+              <Link key={p.slug} to={landingPath(p)} className="route-card">
+                <span>{p.name}<small>{p.ta}</small></span>
               </Link>
             ))}
           </div>

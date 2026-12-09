@@ -4,6 +4,7 @@
 import { AIRPORT_FAQS, GENERAL_FAQS, LOCAL_FAQS, OUTSTATION_FAQS, TOUR_FAQS } from './faqs';
 import type { RouteCorridor } from '../data/routesData';
 import { townFaqs, type Town } from '../data/townsData';
+import { landingPath, type LandingPage } from '../data/landingData';
 import { SITE, absoluteUrl, faqSchema, type SeoProps } from './site';
 
 const crumbs = (name: string, path: string) => [
@@ -144,6 +145,31 @@ export function townSeo(t: Town): SeoProps {
         areaServed: { '@type': 'City', name: t.name },
       },
       faqSchema(townFaqs(t)),
+    ],
+  };
+}
+
+export function landingSeo(p: LandingPage): SeoProps {
+  const path = landingPath(p);
+  return {
+    title: p.title,
+    description: p.description,
+    keywords: [...p.keywords, `${p.ta} தேனி`].join(', '),
+    canonical: path,
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: p.name, path },
+    ],
+    schema: [
+      {
+        '@type': 'TaxiService',
+        name: p.h1,
+        description: p.intro,
+        url: absoluteUrl(path),
+        provider: { '@id': `${SITE.url}/#business` },
+        areaServed: { '@type': 'City', name: 'Theni' },
+      },
+      faqSchema(p.faqs),
     ],
   };
 }
