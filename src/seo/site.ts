@@ -3,7 +3,7 @@
 
 export const SITE = {
   name: 'Theni Taxi',
-  url: 'https://www.thenitaxi.in',
+  url: 'https://www.thenicabs.com',
   legalName: 'Nesam Tours & Travels Private Limited',
   phone: '+919025099990',
   phoneDisplay: '+91 90250 99990',
