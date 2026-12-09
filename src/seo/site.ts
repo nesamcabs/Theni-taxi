@@ -146,3 +146,39 @@ export function siteSchema(): object {
     ],
   };
 }
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const escapeHtml = esc;
+
+/** JSON for a <script type="application/ld+json"> block, safe against a stray "</script>". */
+export const jsonLd = (data: object): string => JSON.stringify(data).replace(/</g, '\u003c');
+
+/**
+ * Per-page <head> tags for the prerendered HTML. src/lib/seo.ts keeps the same tags current while browsing;
+ * the script ids below are the ones it updates, so the two never produce a duplicate.
+ */
+export function renderHeadTags(props: SeoProps): string {
+  const s = resolveSeo(props);
+  const defaultImage = s.image === absoluteUrl(SITE.image);
+  const tags = [
+    `<title>${esc(s.title)}</title>`,
+    `<meta name="description" content="${esc(s.description)}" />`,
+    s.keywords ? `<meta name="keywords" content="${esc(s.keywords)}" />` : '',
+    `<meta name="robots" content="${s.robots}" />`,
+    s.canonical ? `<link rel="canonical" href="${esc(s.canonical)}" />` : '',
+    s.canonical ? `<meta property="og:url" content="${esc(s.canonical)}" />` : '',
+    `<meta property="og:title" content="${esc(s.title)}" />`,
+    `<meta property="og:description" content="${esc(s.description)}" />`,
+    `<meta property="og:image" content="${esc(s.image)}" />`,
+    defaultImage ? '<meta property="og:image:width" content="1200" />' : '',
+    defaultImage ? '<meta property="og:image:height" content="630" />' : '',
+    `<meta property="og:image:alt" content="${esc(s.imageAlt)}" />`,
+    `<meta name="twitter:title" content="${esc(s.title)}" />`,
+    `<meta name="twitter:description" content="${esc(s.description)}" />`,
+    `<meta name="twitter:image" content="${esc(s.image)}" />`,
+    `<meta name="twitter:image:alt" content="${esc(s.imageAlt)}" />`,
+    `<script type="application/ld+json" id="site-schema">${jsonLd(siteSchema())}</script>`,
+    s.schema ? `<script type="application/ld+json" id="page-schema">${jsonLd(s.schema)}</script>` : '',
+  ];
+  return tags.filter(Boolean).join('\n    ');
+}

@@ -1,26 +1,14 @@
 import { Link } from 'react-router-dom';
 import { useSeo } from '@/lib/seo';
+import { OUTSTATION_SEO } from '@/seo/pages';
 import { faqSchema } from '@/seo/site';
+import { OUTSTATION_FAQS as FAQS } from '@/seo/faqs';
 import { ContentHero } from '@/components/ContentHero';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { ROUTES } from '@/data/routesData';
 
-const FAQS = [
-  { q: 'What is the difference between one-way and round-trip outstation fares?', a: 'A one-way drop is priced for that single leg only — no charge for the driver’s empty return. A round trip is priced for the full out-and-back journey with one driver for the whole trip.' },
-  { q: 'Is there a minimum distance for an outstation booking?', a: 'Trips over about 40 km one way are priced as outstation, which includes a per-km rate plus driver allowance rather than the local fare structure.' },
-  { q: 'Can I add stops on a round trip?', a: 'Yes — tell us your planned stops (temples, viewpoints, sightseeing) when booking, or let the driver know en route; waiting time is included in round-trip pricing within reason.' },
-  { q: 'Do you charge extra at night?', a: 'A modest night charge applies for pickups between 10 PM and 6 AM, shown in your fare breakdown before you confirm — never added after the trip.' },
-];
-
 export function OutstationTaxiPage() {
-  useSeo({
-    title: 'Outstation Taxi from Theni',
-    description: 'One-way drop taxis and round trips from Theni to Madurai, Kodaikanal, Coimbatore, Trichy and beyond. Upfront fares, experienced highway & ghat-road drivers.',
-    keywords: 'theni outstation taxi, theni one way taxi, theni round trip cab, theni to madurai taxi, theni to kodaikanal taxi, theni drop taxi',
-    canonical: '/outstation-taxi',
-    schema: faqSchema(FAQS),
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Outstation Taxi', path: '/outstation-taxi' }],
-  });
+  useSeo(OUTSTATION_SEO);
 
   return (
     <div>

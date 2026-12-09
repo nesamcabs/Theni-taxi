@@ -89,7 +89,7 @@
 .site-footer__top {
   padding-block: var(--s-10) var(--s-8);
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr;
   gap: var(--s-8);
 }
 .site-footer h4 {

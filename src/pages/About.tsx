@@ -1,15 +1,11 @@
 import { Link } from 'react-router-dom';
 import { useSeo } from '@/lib/seo';
+import { ABOUT_SEO } from '@/seo/pages';
 import { ContentHero } from '@/components/ContentHero';
 import { SITE } from '@/seo/site';
 
 export function AboutPage() {
-  useSeo({
-    title: 'About Theni Taxi',
-    description: 'Theni Taxi is a local taxi service by Nesam Tours & Travels, serving Theni district with local rides, outstation cabs and airport transfers since day one.',
-    canonical: '/about',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }],
-  });
+  useSeo(ABOUT_SEO);
 
   return (
     <div>

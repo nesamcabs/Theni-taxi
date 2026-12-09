@@ -1,25 +1,14 @@
 import { Link } from 'react-router-dom';
 import { useSeo } from '@/lib/seo';
+import { LOCAL_SEO } from '@/seo/pages';
 import { faqSchema } from '@/seo/site';
+import { LOCAL_FAQS as FAQS } from '@/seo/faqs';
+import { TOWNS } from '@/data/townsData';
 import { ContentHero } from '@/components/ContentHero';
 import { FaqAccordion } from '@/components/FaqAccordion';
 
-const FAQS = [
-  { q: 'What counts as a local taxi trip in Theni?', a: 'Any pickup and drop within about 40 km of each other — anywhere inside Theni, Bodinayakanur, Cumbum, Periyakulam, Kambam and Chinnamanur, or between them.' },
-  { q: 'Can I book a taxi for a few hours, not just point-to-point?', a: 'Yes — choose Hourly Rental when booking for a package of 4, 8 or 12 hours with an included kilometre allowance, ideal for shopping, hospital visits or running errands across town.' },
-  { q: 'How quickly can a local taxi reach me in Theni?', a: 'Most local pickups are arranged within 15–30 minutes, depending on driver availability near your location.' },
-  { q: 'Do local taxi fares include waiting time?', a: 'A short wait at pickup is included; extended waiting is billed per the category’s waiting rate, shown upfront in your fare breakdown before you confirm.' },
-];
-
 export function LocalTaxiPage() {
-  useSeo({
-    title: 'Local Taxi in Theni',
-    description: 'Book a local taxi in Theni for point-to-point rides or hourly rentals across Theni, Bodinayakanur, Cumbum and Periyakulam. Upfront fares, 24/7.',
-    keywords: 'theni local taxi, taxi in theni, theni cab booking, hourly taxi theni, bodinayakanur taxi, cumbum taxi, periyakulam taxi',
-    canonical: '/local-taxi',
-    schema: faqSchema(FAQS),
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Local Taxi', path: '/local-taxi' }],
-  });
+  useSeo(LOCAL_SEO);
 
   return (
     <div>
@@ -68,7 +57,13 @@ export function LocalTaxiPage() {
           <header className="sec-head">
             <h2>Towns we cover locally</h2>
           </header>
-          <p className="muted">Theni &middot; Bodinayakanur &middot; Cumbum &middot; Periyakulam &middot; Kambam &middot; Chinnamanur &middot; Uthamapalayam &middot; Andipatti</p>
+          <div className="route-grid">
+            {TOWNS.map((t) => (
+              <Link key={t.slug} to={`/taxi-in/${t.slug}`} className="route-card">
+                <span>Taxi in {t.name}<small>{t.ta}</small></span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

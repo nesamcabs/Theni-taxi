@@ -1,18 +1,13 @@
 import { Link } from 'react-router-dom';
 import { useSeo } from '@/lib/seo';
+import { FARE_SEO } from '@/seo/pages';
 import { ContentHero } from '@/components/ContentHero';
 import { useRideCategories } from '@/lib/useRideCategories';
 import { formatINR } from '@core/utils/format';
 import { hasEstimate } from '@core/services/pricingService';
 
 export function FareTariffPage() {
-  useSeo({
-    title: 'Taxi Fare & Tariff in Theni',
-    description: 'Indicative taxi fares and tariff for local and outstation trips from Theni — base fare, per-km rate and driver allowance by vehicle type.',
-    keywords: 'theni taxi fare, theni taxi tariff, theni cab rate per km',
-    canonical: '/fare-tariff',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Fare & Tariff', path: '/fare-tariff' }],
-  });
+  useSeo(FARE_SEO);
   const { categories } = useRideCategories();
 
   return (

@@ -2,6 +2,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
+import { seoPrerender } from './scripts/seo-prerender';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -16,7 +17,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     tsconfig: path.resolve(here, 'tsconfig.json'),
-    plugins: [react()],
+    plugins: [react(), seoPrerender()],
     envPrefix: ['VITE_', 'EXPO_PUBLIC_'],
     resolve: {
       alias: {

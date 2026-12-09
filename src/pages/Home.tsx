@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { TripFields, TripExtras, FindCabIcon } from '@/components/TripFields';
 import { TripTypeTabs } from '@/components/TripTypeTabs';
 import { useSeo, useSiteSchema } from '@/lib/seo';
+import { HOME_SEO } from '@/seo/pages';
 import { readDraft, writeDraft, tripProblem, type BookingDraft } from '@/lib/bookingDraft';
 import { PopularRoutes } from '@/components/PopularRoutes';
 import { SITE } from '@/seo/site';
@@ -30,12 +31,7 @@ const STEPS = [
 
 export function HomePage() {
   useSiteSchema();
-  useSeo({
-    title: 'Theni Taxi | Local & Outstation Cab Booking in Theni',
-    description: 'Book a reliable taxi in Theni — local rides, Theni to Madurai drop taxi, Kodaikanal hill cabs and airport transfers. Upfront fares, verified drivers, 24/7.',
-    keywords: 'theni taxi, taxi in theni, theni to madurai taxi, cab booking theni, theni local taxi, theni to kodaikanal taxi',
-    canonical: '/',
-  });
+  useSeo(HOME_SEO);
 
   const navigate = useNavigate();
   const [draft, setDraft] = useState<BookingDraft>(() => readDraft());

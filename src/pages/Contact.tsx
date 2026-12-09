@@ -1,16 +1,12 @@
 import { useSeo } from '@/lib/seo';
+import { CONTACT_SEO } from '@/seo/pages';
 import { ContentHero } from '@/components/ContentHero';
 import { SITE } from '@/seo/site';
 import { SUPPORT_EMAIL, SUPPORT_PHONE_DISPLAY } from '@core/config/constants';
 import { telHref, whatsappHref } from '@/lib/contact';
 
 export function ContactPage() {
-  useSeo({
-    title: 'Contact Theni Taxi',
-    description: 'Call, WhatsApp or email Theni Taxi to book a local or outstation cab, or ask about fares and availability.',
-    canonical: '/contact',
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }],
-  });
+  useSeo(CONTACT_SEO);
 
   return (
     <div>

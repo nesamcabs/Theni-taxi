@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { useSeo } from '@/lib/seo';
+import { TOUR_SEO } from '@/seo/pages';
 import { faqSchema } from '@/seo/site';
+import { TOUR_FAQS as FAQS } from '@/seo/faqs';
 import { ContentHero } from '@/components/ContentHero';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { CatalogSection } from '@/shared/components/PublicContentSections';
@@ -15,21 +17,8 @@ const PACKAGES = [
   { title: 'Rameswaram Pilgrimage', text: 'Ramanathaswamy Temple, Pamban Bridge and Dhanushkodi, overnight stay.' },
 ];
 
-const FAQS = [
-  { q: 'Can you customise a tour package?', a: 'Yes — call or WhatsApp us with your preferred stops and days, and we’ll quote a tailored package.' },
-  { q: 'Does the package price include the driver’s stay?', a: 'For multi-day tours, driver accommodation and daily allowance are included in the quoted package price.' },
-  { q: 'Can I book a package online?', a: 'Tour packages are confirmed by phone or WhatsApp so we can tailor the itinerary; browse packages below and enquire for a quote.' },
-];
-
 export function TourPackagesPage() {
-  useSeo({
-    title: 'Tour Packages from Theni',
-    description: 'Temple tours, hill-station getaways and multi-day sightseeing packages from Theni — Kodaikanal, Munnar, Thekkady, Madurai and Rameswaram.',
-    keywords: 'theni tour package, theni to kodaikanal package, theni to munnar tour, theni temple tour taxi',
-    canonical: '/tour-packages',
-    schema: faqSchema(FAQS),
-    breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Tour Packages', path: '/tour-packages' }],
-  });
+  useSeo(TOUR_SEO);
 
   return (
     <div>

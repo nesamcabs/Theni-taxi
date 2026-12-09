@@ -1,6 +1,6 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { useSeo } from '@/lib/seo';
-import { faqSchema } from '@/seo/site';
+import { routeSeo } from '@/seo/pages';
 import { ContentHero } from '@/components/ContentHero';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { findRoute, ROUTES } from '@/data/routesData';
@@ -10,18 +10,7 @@ export function RouteLandingPage() {
   const { slug = '' } = useParams();
   const route = findRoute(slug);
 
-  useSeo(
-    route
-      ? {
-          title: route.h1,
-          description: `${route.h1} — ${route.distanceKm} km, about ${route.travelTime}. ${route.intro} Upfront fares, verified drivers.`,
-          keywords: `theni to ${route.destination.toLowerCase()} taxi, theni ${route.destination.toLowerCase()} cab, theni to ${route.destination.toLowerCase()} taxi fare`,
-          canonical: `/theni-to/${route.slug}`,
-          schema: faqSchema(route.faqs),
-          breadcrumbs: [{ name: 'Home', path: '/' }, { name: 'Outstation Taxi', path: '/outstation-taxi' }, { name: `Theni to ${route.destination}`, path: `/theni-to/${route.slug}` }],
-        }
-      : { title: 'Route not found', noindex: true },
-  );
+  useSeo(route ? routeSeo(route) : { title: 'Route not found', noindex: true });
 
   if (!route) return <Navigate to="/outstation-taxi" replace />;
 

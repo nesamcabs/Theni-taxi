@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { SUPPORT_EMAIL, SUPPORT_PHONE_DISPLAY } from '@core/config/constants';
 import { telHref, whatsappHref } from '@/lib/contact';
 import { ROUTES } from '@/data/routesData';
+import { TOWNS } from '@/data/townsData';
 import { Logo } from '@/components/Logo';
 
 /** The company line, worded as on the NESAM Cabs footer. */
@@ -53,6 +54,15 @@ export function Footer() {
           <ul>
             {ROUTES.slice(0, 6).map((r) => (
               <li key={r.slug}><Link to={`/theni-to/${r.slug}`}>Theni to {r.destination}</Link></li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="footer-routes">
+          <h4>Areas we serve</h4>
+          <ul>
+            {TOWNS.slice(0, 6).map((t) => (
+              <li key={t.slug}><Link to={`/taxi-in/${t.slug}`}>Taxi in {t.name}</Link></li>
             ))}
           </ul>
         </div>
