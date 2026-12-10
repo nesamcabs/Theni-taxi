@@ -82,7 +82,7 @@ export function ReviewsSection({ brand }: PublicContentProps = {}) {
               <p>Travelled with {brandName}? We would love to hear about your experience.</p>
               <small>Customer reviews will appear here once published.</small>
             </div>
-            <a className="btn btn--primary reviews__cta" href="/support?topic=feedback">
+            <a className="btn btn--primary reviews__cta" href="/contact">
               Share feedback <span aria-hidden="true">→</span>
             </a>
           </div>
